@@ -1,0 +1,290 @@
+/** mine.wxss - 极简主义神秘学风格（参考 index 页面） **/
+.mine-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  color: #E2D1B0;
+}
+
+/* 用户信息卡片 */
+.profile-card {
+  padding: 36rpx 28rpx;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  border-radius: 28rpx;
+}
+
+.profile-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  background: rgba(13, 13, 21, 0.5);
+  border: 2px solid rgba(226, 209, 176, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(226, 209, 176, 0.1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.avatar-icon {
+  font-size: 60rpx;
+  opacity: 0.6;
+}
+
+.profile-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.profile-name {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #E2D1B0;
+  font-family: "Times New Roman", "Songti SC", serif;
+  letter-spacing: 1rpx;
+}
+
+.nickname-fallback {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #E2D1B0;
+  font-family: "Times New Roman", "Songti SC", serif;
+  letter-spacing: 1rpx;
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.profile-desc {
+  font-size: 24rpx;
+  color: rgba(226, 209, 176, 0.7);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+/* 塔罗币卡片 - 与菜单项格式一致 */
+.coin-card {
+  padding: 28rpx 24rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.recharge-btn {
+  padding: 16rpx 32rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, rgba(226, 209, 176, 0.9), rgba(226, 209, 176, 0.7));
+  border: none;
+  color: #0D0D15;
+  font-weight: 600;
+  font-size: 26rpx;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  box-shadow: 0 4rpx 16rpx rgba(226, 209, 176, 0.3);
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1;
+  height: auto;
+  margin: 0;
+  margin-left: 16rpx;
+}
+
+.recharge-btn::after {
+  border: none;
+}
+
+.recharge-btn:active {
+  background: linear-gradient(135deg, rgba(226, 209, 176, 1), rgba(226, 209, 176, 0.8));
+  transform: scale(0.95);
+  box-shadow: 0 2rpx 8rpx rgba(226, 209, 176, 0.4);
+}
+
+/* 功能列表 */
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.menu-item {
+  padding: 28rpx 24rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.menu-item:active {
+  background: rgba(13, 13, 21, 0.85);
+  transform: scale(0.98);
+}
+
+.menu-button:active {
+  background: rgba(13, 13, 21, 0.85) !important;
+  transform: scale(0.98);
+}
+
+.menu-button {
+  background: transparent !important;
+  border: none !important;
+  padding: 28rpx 24rpx !important;
+  margin: 0 !important;
+  text-align: left !important;
+  color: #E2D1B0 !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  /* 确保 card-surface 样式能够应用 */
+  border-radius: 24rpx !important;
+}
+
+.menu-button::after {
+  border: none !important;
+}
+
+/* 确保 button 上的 card-surface 类样式正确应用 */
+.menu-button.card-surface {
+  background: rgba(13, 13, 21, 0.7) !important;
+  border: 1px solid rgba(226, 209, 176, 0.3) !important;
+  border-radius: 24rpx !important;
+  backdrop-filter: blur(10px) !important;
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.5) !important;
+}
+
+.menu-button .menu-content {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex: 1;
+}
+
+.menu-button .menu-icon {
+  font-size: 40rpx;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(226, 209, 176, 0.1);
+  border-radius: 16rpx;
+  flex-shrink: 0;
+}
+
+.menu-button .menu-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.menu-button .menu-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #E2D1B0;
+  font-family: "Times New Roman", "Songti SC", serif;
+  letter-spacing: 1rpx;
+}
+
+.menu-button .menu-desc {
+  font-size: 24rpx;
+  color: rgba(226, 209, 176, 0.7);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+.menu-button .menu-arrow {
+  font-size: 36rpx;
+  color: rgba(226, 209, 176, 0.5);
+  font-weight: 300;
+  margin-left: 16rpx;
+}
+
+.menu-content {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  flex: 1;
+}
+
+.menu-icon {
+  font-size: 40rpx;
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(226, 209, 176, 0.1);
+  border-radius: 16rpx;
+  flex-shrink: 0;
+}
+
+.menu-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.menu-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #E2D1B0;
+  font-family: "Times New Roman", "Songti SC", serif;
+  letter-spacing: 1rpx;
+}
+
+.menu-desc {
+  font-size: 24rpx;
+  color: rgba(226, 209, 176, 0.7);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: rgba(226, 209, 176, 0.5);
+  font-weight: 300;
+  margin-left: 16rpx;
+}
+
+.mine-page .muted {
+  color: rgba(226, 209, 176, 0.7) !important;
+}

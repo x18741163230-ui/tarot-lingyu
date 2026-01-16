@@ -1,0 +1,75 @@
+<view class="starfield"></view>
+<navigation-bar title="星月引力" back="{{true}}" color="#E2D1B0" background="transparent"></navigation-bar>
+
+<view class="page-container selection-page">
+  <!-- 标题区域 -->
+  <view class="hero-section">
+    <view class="hero-title title-font">请选择合适的牌阵...</view>
+  </view>
+
+  <!-- 问题输入区域 -->
+  <view class="question-section card-surface">
+    <view class="question-label title-font">输入你的问题</view>
+    <textarea 
+      class="question-input body-font" 
+      placeholder="例：我们的感情发展？ Ta现在对我什么想法？我们能不能复合？"
+       
+      placeholder-class="input-placeholder"
+      value="{{question}}" 
+      bindinput="onInput"
+    ></textarea>
+    <!-- <view>Ta现在对我什么想法？</view>
+    <view>我们能不能复合？</view> -->
+  </view>
+
+  <!-- 牌阵列表 -->
+  <view class="spreads-list">
+    <!-- 恋人十字架 -->
+    <view class="spread-item card-surface" data-id="love-cross" bindtap="onPick">
+      <view class="spread-icon icon-time">
+        <view class="dot dot-center"></view>
+        <view class="dot dot-top"></view>
+        <view class="dot dot-bottom"></view>
+        <view class="dot dot-left"></view>
+        <view class="dot dot-right"></view>
+      </view>
+      <view class="spread-content">
+        <view class="spread-title title-font">恋人十字架牌阵</view>
+        <view class="spread-desc body-font muted">高阶牌阵，爱情十字牌阵。分析目前心情、对方态度、感情现状、存在阻碍和将来发展，全面评估感情走向。</view>
+      </view>
+      <view class="spread-arrow">›</view>
+    </view>
+    
+    <!-- 三牌阵 -->
+    <view class="spread-item card-surface" data-id="three-card" bindtap="onPick">
+      <view class="spread-icon icon-three">
+        <view class="dot"></view>
+        <view class="dot"></view>
+        <view class="dot"></view>
+      </view>
+      <view class="spread-content">
+        <view class="spread-title title-font">三牌阵</view>
+        <view class="spread-desc body-font muted">万能牌阵，适合解答简单的问题，比如事务核心、是非判断或事件结果。</view>
+      </view>
+      <view class="spread-arrow">›</view>
+    </view>
+    
+    <!-- 二选一牌阵 -->
+    <view class="spread-item card-surface" data-id="choice" bindtap="onPick">
+      <view class="spread-icon icon-choice">
+        <view class="dot dot-v1"></view>
+        <view class="dot dot-v2"></view>
+        <view class="dot dot-v3"></view>
+        <view class="dot dot-v4"></view>
+        <view class="dot dot-v5"></view>
+      </view>
+      <view class="spread-content">
+        <view class="spread-title title-font">二选一牌阵</view>
+        <view class="spread-desc body-font muted">进阶牌阵，适合两难的选择，给出指引</view>
+      </view>
+      <view class="spread-arrow">›</view>
+    </view>
+  </view>
+</view>
+<custom-tab-bar />
+

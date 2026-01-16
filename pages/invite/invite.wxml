@@ -1,0 +1,49 @@
+<view class="starfield"></view>
+<navigation-bar title="邀请好友" back="{{true}}" color="#E2D1B0" background="transparent"></navigation-bar>
+
+<view class="page-container invite-page">
+  <view class="invite-hero card-surface">
+    <view class="hero-icon">🎁</view>
+    <view class="hero-title">邀请好友一起探索塔罗</view>
+    <view class="hero-desc muted">分享给好友，一起获得神秘指引</view>
+  </view>
+
+  <view class="qrcode-section card-surface">
+    <view class="qrcode-container">
+      <image wx:if="{{showQRCode && qrcodePath}}" class="qrcode-image" src="{{qrcodePath}}" mode="aspectFit" show-menu-by-longpress="{{true}}"></image>
+      <view wx:else class="qrcode-placeholder">
+        <view class="placeholder-icon">📱</view>
+        <view class="placeholder-text">{{generating ? '生成小程序码中...' : '点击下方按钮生成小程序码'}}</view>
+      </view>
+    </view>
+    <view class="qrcode-tip muted">长按保存小程序码，分享给好友</view>
+  </view>
+
+  <view class="invite-actions">
+    <button class="invite-btn primary-btn" bindtap="onGenerateQRCode" loading="{{generating}}">
+      {{showQRCode ? '重新生成' : '生成小程序码'}}
+    </button>
+    <button class="invite-btn secondary-btn" bindtap="onShare" open-type="share">
+      分享给好友
+    </button>
+  </view>
+
+  <view class="invite-benefits card-surface">
+    <view class="benefits-title">邀请奖励</view>
+    <view class="benefits-list">
+      <view class="benefit-item">
+        <view class="benefit-icon">✨</view>
+        <view class="benefit-text">好友首次占卜，您将获得神秘奖励</view>
+      </view>
+      <view class="benefit-item">
+        <view class="benefit-icon">🎯</view>
+        <view class="benefit-text">每成功邀请一位好友，解锁更多特权</view>
+      </view>
+      <view class="benefit-item">
+        <view class="benefit-icon">🌟</view>
+        <view class="benefit-text">邀请记录可在"邀请记录"中查看</view>
+      </view>
+    </view>
+  </view>
+</view>
+

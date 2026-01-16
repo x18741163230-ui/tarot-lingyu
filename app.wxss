@@ -1,0 +1,86 @@
+/** app.wxss - 极简主义神秘学风格 **/
+:root {
+  --color-bg-deep: #0D0D15;
+  --color-bg-start: #0D0D15;
+  --color-bg-end: #0D0D15;
+  --color-text: #E2D1B0;
+  --color-sub: rgba(226, 209, 176, 0.7);
+  --color-accent: #E2D1B0;
+  --card-back: rgba(13, 13, 21, 0.7);
+  --card-border: rgba(226, 209, 176, 0.3);
+  --card-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.5);
+}
+
+page {
+  min-height: 100vh !important;
+  color: var(--color-text) !important;
+  background: #0D0D15 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.starfield {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.65), rgba(255,255,255,0)),
+    radial-gradient(1.5px 1.5px at 70% 60%, rgba(255,255,255,0.55), rgba(255,255,255,0)),
+    radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.55), rgba(255,255,255,0)),
+    radial-gradient(1px 1px at 80% 20%, rgba(255,255,255,0.5), rgba(255,255,255,0)),
+    radial-gradient(1.5px 1.5px at 10% 50%, rgba(255,255,255,0.4), rgba(255,255,255,0));
+  animation: twinkle 6s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.35; }
+  50% { opacity: 0.8; }
+  100% { opacity: 1; }
+}
+
+.page-container {
+  position: relative;
+  min-height: 100vh;
+  padding: 32rpx;
+  padding-bottom: calc(32rpx + 98rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.card-surface {
+  background: rgba(13, 13, 21, 0.7) !important;
+  border: 1px solid rgba(226, 209, 176, 0.3) !important;
+  border-radius: 28rpx;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--card-shadow) !important;
+}
+
+.primary-btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, rgba(226, 209, 176, 0.2), rgba(226, 209, 176, 0.1));
+  border: 1px solid rgba(226, 209, 176, 0.4);
+  color: #E2D1B0;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.3);
+}
+
+.muted {
+  color: var(--color-sub);
+}
+
+/* 标题字体样式 */
+.title-font {
+  font-family: "Times New Roman", "Songti SC", serif;
+  letter-spacing: 1rpx;
+  color: #E2D1B0;
+}
+
+/* 正文字体样式 */
+.body-font {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  color: rgba(226, 209, 176, 0.85);
+}

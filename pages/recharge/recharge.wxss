@@ -1,0 +1,270 @@
+/** recharge.wxss - 充值中心页面样式 - 与整体风格统一 **/
+
+/* 滚动容器 */
+.page-container {
+  height: 100vh;
+  width: 100%;
+}
+
+/* 页面内容 */
+.recharge-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32rpx;
+  color: #E2D1B0;
+  padding-bottom: 100rpx;
+  min-height: 100%;
+}
+
+/* ========== 当前余额卡片 ========== */
+.balance-card {
+  padding: 40rpx 32rpx;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  background: rgba(13, 13, 21, 0.7);
+  border: 1px solid rgba(226, 209, 176, 0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.balance-label {
+  font-size: 28rpx;
+  color: rgba(226, 209, 176, 0.8);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  font-weight: 500;
+}
+
+.balance-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.balance-number {
+  font-size: 48rpx;
+  font-weight: 700;
+  color: #E2D1B0;
+  font-family: "Times New Roman", "Songti SC", serif;
+  letter-spacing: 2rpx;
+}
+
+.balance-unit {
+  font-size: 24rpx;
+  color: rgba(226, 209, 176, 0.8);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+/* ========== 区域标题 ========== */
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #E2D1B0;
+  font-family: "Times New Roman", "Songti SC", serif;
+  letter-spacing: 2rpx;
+  padding: 0 4rpx;
+}
+
+/* ========== 充值选项列表 ========== */
+.recharge-options {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.recharge-item {
+  position: relative;
+  padding: 32rpx 28rpx;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  background: rgba(13, 13, 21, 0.7);
+  border: 2px solid rgba(226, 209, 176, 0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.recharge-item:active {
+  transform: scale(0.98);
+}
+
+.recharge-item.active {
+  border: 3px solid #E2D1B0;
+  background: rgba(13, 13, 21, 0.85);
+  box-shadow: 
+    0 0 30rpx rgba(226, 209, 176, 0.4),
+    0 10rpx 30rpx rgba(0, 0, 0, 0.5);
+  transform: scale(1.02);
+}
+
+/* 推荐标签 */
+.recommend-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 8rpx 20rpx;
+  background: linear-gradient(135deg, rgba(226, 209, 176, 0.9), rgba(226, 209, 176, 0.7));
+  color: #0D0D15;
+  font-size: 22rpx;
+  font-weight: 700;
+  border-radius: 0 24rpx 0 20rpx;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  letter-spacing: 1rpx;
+  box-shadow: 0 4rpx 12rpx rgba(226, 209, 176, 0.3);
+}
+
+/* 测试标签 */
+.test-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 8rpx 20rpx;
+  background: linear-gradient(135deg, rgba(255, 165, 0, 0.9), rgba(255, 140, 0, 0.7));
+  color: #FFFFFF;
+  font-size: 22rpx;
+  font-weight: 700;
+  border-radius: 0 24rpx 0 20rpx;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  letter-spacing: 1rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 165, 0, 0.3);
+}
+
+/* 塔罗币数量 */
+.coin-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.coin-number {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #E2D1B0;
+  font-family: "Times New Roman", "Songti SC", serif;
+  letter-spacing: 2rpx;
+}
+
+.coin-unit {
+  font-size: 26rpx;
+  color: rgba(226, 209, 176, 0.8);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+/* 赠送提示 */
+.bonus-info {
+  font-size: 24rpx;
+  color: #FFA500;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  padding: 6rpx 16rpx;
+  background: rgba(255, 165, 0, 0.1);
+  border-radius: 12rpx;
+  border: 1px solid rgba(255, 165, 0, 0.3);
+  font-weight: 600;
+}
+
+/* 充值金额 */
+.price-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+}
+
+.price-symbol {
+  font-size: 32rpx;
+  color: rgba(226, 209, 176, 0.8);
+  font-family: "Times New Roman", "Songti SC", serif;
+}
+
+.price-number {
+  font-size: 48rpx;
+  font-weight: 600;
+  color: #E2D1B0;
+  font-family: "Times New Roman", "Songti SC", serif;
+  letter-spacing: 1rpx;
+}
+
+/* ========== 立即充值按钮 ========== */
+.action-section {
+  padding: 20rpx 0;
+}
+
+.pay-btn {
+  width: 100%;
+  height: 96rpx;
+  background: linear-gradient(135deg, rgba(226, 209, 176, 0.2), rgba(226, 209, 176, 0.1));
+  border: 2px solid rgba(226, 209, 176, 0.4);
+  border-radius: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.pay-btn::after {
+  border: none;
+}
+
+.pay-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.6);
+}
+
+.pay-btn[disabled] {
+  background: rgba(226, 209, 176, 0.1);
+  border-color: rgba(226, 209, 176, 0.2);
+  box-shadow: none;
+  opacity: 0.5;
+}
+
+.pay-text {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #E2D1B0;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  letter-spacing: 2rpx;
+}
+
+.pay-btn[disabled] .pay-text {
+  color: rgba(226, 209, 176, 0.5);
+}
+
+/* ========== 温馨提示 ========== */
+.tips-section {
+  padding: 28rpx;
+  border-radius: 20rpx;
+  background: rgba(13, 13, 21, 0.7);
+  border: 1px solid rgba(226, 209, 176, 0.2);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.5);
+}
+
+.tips-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: rgba(226, 209, 176, 0.9);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  margin-bottom: 16rpx;
+  letter-spacing: 1rpx;
+}
+
+.tips-item {
+  font-size: 24rpx;
+  color: rgba(226, 209, 176, 0.6);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+  line-height: 1.8;
+  margin-bottom: 8rpx;
+}
+
+.tips-item:last-child {
+  margin-bottom: 0;
+}

@@ -1,0 +1,254 @@
+<view class="starfield"></view>
+<navigation-bar title="抽取卡片" back="{{true}}" color="#E2D1B0" background="transparent"></navigation-bar>
+
+<view class="page-container draw-page">
+  <!-- 顶部用户信息区域 -->
+  <view class="user-info card-surface" bindtap="handleUserClick">
+    <view class="user-avatar">
+      <image wx:if="{{isLogin && userInfo.avatarUrl}}" src="{{userInfo.avatarUrl}}" class="avatar-img" mode="aspectFill"></image>
+      <view wx:else class="avatar-placeholder">
+        <text class="avatar-icon">👤</text>
+      </view>
+    </view>
+    <view class="user-details">
+      <view class="user-name">{{isLogin ? userInfo.nickname : '点击登录'}}</view>
+      <view class="user-desc muted">{{isLogin ? '已登录' : '登录后享受更多功能'}}</view>
+    </view>
+    <view class="user-arrow">›</view>
+  </view>
+
+  <!-- 顶部区域：问题描述和牌阵名称 -->
+  <view class="summary card-surface">
+    <view>问题：{{question}}</view>
+    <view class="muted">排阵：{{spread}}</view>
+    <view>心中想着问题，凭直觉选出您心中的那张牌！</view>
+  </view>
+
+  <!-- 中间区域：牌位占位符 -->
+  <view class="slots-container">
+    <view class="slots {{spread === '恋人十字架牌阵' ? 'cross-layout' : (spread === '二选一牌阵' ? 'v-layout' : 'grid-layout')}}">
+      <block wx:if="{{spread === '恋人十字架牌阵'}}">
+        <!-- 十字架布局：使用绝对定位实现标准十字形 -->
+        <view class="cross-grid">
+          <!-- 第1张牌：上方 -->
+          <view class="slot slot-top {{selected[0] ? 'filled' : 'empty'}}" data-slot-index="0">
+            <view wx:if="{{selected[0]}}" class="slot-card">
+              <image class="slot-card-image" src="{{selected[0].imagePath}}" mode="aspectFit"></image>
+              <view class="slot-card-name">{{selected[0].name}}</view>
+              <view class="slot-card-position">{{selected[0].position}}</view>
+            </view>
+            <view wx:else class="slot-placeholder">
+              <text class="slot-label">牌1</text>
+              <text class="slot-meaning">目前问卜者的心情和现状</text>
+            </view>
+          </view>
+          <!-- 第2张牌：下方 -->
+          <view class="slot slot-bottom {{selected[1] ? 'filled' : 'empty'}}" data-slot-index="1">
+            <view wx:if="{{selected[1]}}" class="slot-card">
+              <image class="slot-card-image" src="{{selected[1].imagePath}}" mode="aspectFit"></image>
+              <view class="slot-card-name">{{selected[1].name}}</view>
+              <view class="slot-card-position">{{selected[1].position}}</view>
+            </view>
+            <view wx:else class="slot-placeholder">
+              <text class="slot-label">牌2</text>
+              <text class="slot-meaning">对方对问卜者的态度</text>
+            </view>
+          </view>
+          <!-- 第3张牌：左侧 -->
+          <view class="slot slot-left {{selected[2] ? 'filled' : 'empty'}}" data-slot-index="2">
+            <view wx:if="{{selected[2]}}" class="slot-card">
+              <image class="slot-card-image" src="{{selected[2].imagePath}}" mode="aspectFit"></image>
+              <view class="slot-card-name">{{selected[2].name}}</view>
+              <view class="slot-card-position">{{selected[2].position}}</view>
+            </view>
+            <view wx:else class="slot-placeholder">
+              <text class="slot-label">牌3</text>
+              <text class="slot-meaning">这段感情现状</text>
+            </view>
+          </view>
+          <!-- 第4张牌：右侧 -->
+          <view class="slot slot-right {{selected[3] ? 'filled' : 'empty'}}" data-slot-index="3">
+            <view wx:if="{{selected[3]}}" class="slot-card">
+              <image class="slot-card-image" src="{{selected[3].imagePath}}" mode="aspectFit"></image>
+              <view class="slot-card-name">{{selected[3].name}}</view>
+              <view class="slot-card-position">{{selected[3].position}}</view>
+            </view>
+            <view wx:else class="slot-placeholder">
+              <text class="slot-label">牌4</text>
+              <text class="slot-meaning">存在阻碍/问题</text>
+            </view>
+          </view>
+          <!-- 第5张牌：中间 -->
+          <view class="slot slot-center {{selected[4] ? 'filled' : 'empty'}}" data-slot-index="4">
+            <view wx:if="{{selected[4]}}" class="slot-card">
+              <image class="slot-card-image" src="{{selected[4].imagePath}}" mode="aspectFit"></image>
+              <view class="slot-card-name">{{selected[4].name}}</view>
+              <view class="slot-card-position">{{selected[4].position}}</view>
+            </view>
+            <view wx:else class="slot-placeholder">
+              <text class="slot-label">牌5</text>
+              <text class="slot-meaning">将来的发展</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      <block wx:elif="{{spread === '二选一牌阵'}}">
+        <!-- V字形布局：使用绝对定位实现V字形 -->
+        <view class="v-grid">
+          <!-- 牌1 (表示现状 - 最底居中) -->
+          <view class="slot slot-pos1 {{selected[0] ? 'filled' : 'empty'}}" data-slot-index="0">
+            <view wx:if="{{selected[0]}}" class="slot-card">
+              <image class="slot-card-image" src="{{selected[0].imagePath}}" mode="aspectFit"></image>
+              <view class="slot-card-name">{{selected[0].name}}</view>
+              <view class="slot-card-position">{{selected[0].position}}</view>
+            </view>
+            <view wx:else class="slot-placeholder">
+              <text class="slot-label">牌1</text>
+              <text class="slot-meaning">现况</text>
+            </view>
+          </view>
+          <!-- 牌2 (选择A近未来 - 左下) -->
+          <view class="slot slot-pos2 {{selected[1] ? 'filled' : 'empty'}}" data-slot-index="1">
+            <view wx:if="{{selected[1]}}" class="slot-card">
+              <image class="slot-card-image" src="{{selected[1].imagePath}}" mode="aspectFit"></image>
+              <view class="slot-card-name">{{selected[1].name}}</view>
+              <view class="slot-card-position">{{selected[1].position}}</view>
+            </view>
+            <view wx:else class="slot-placeholder">
+              <text class="slot-label">牌2</text>
+              <text class="slot-meaning">选择A的近未来</text>
+            </view>
+          </view>
+          <!-- 牌3 (选择B近未来 - 右下) -->
+          <view class="slot slot-pos3 {{selected[2] ? 'filled' : 'empty'}}" data-slot-index="2">
+            <view wx:if="{{selected[2]}}" class="slot-card">
+              <image class="slot-card-image" src="{{selected[2].imagePath}}" mode="aspectFit"></image>
+              <view class="slot-card-name">{{selected[2].name}}</view>
+              <view class="slot-card-position">{{selected[2].position}}</view>
+            </view>
+            <view wx:else class="slot-placeholder">
+              <text class="slot-label">牌3</text>
+              <text class="slot-meaning">选择B的近未来</text>
+            </view>
+          </view>
+          <!-- 牌4 (选择A结果 - 左上) -->
+          <view class="slot slot-pos4 {{selected[3] ? 'filled' : 'empty'}}" data-slot-index="3">
+            <view wx:if="{{selected[3]}}" class="slot-card">
+              <image class="slot-card-image" src="{{selected[3].imagePath}}" mode="aspectFit"></image>
+              <view class="slot-card-name">{{selected[3].name}}</view>
+              <view class="slot-card-position">{{selected[3].position}}</view>
+            </view>
+            <view wx:else class="slot-placeholder">
+              <text class="slot-label">牌4</text>
+              <text class="slot-meaning">选择A的结果</text>
+            </view>
+          </view>
+          <!-- 牌5 (选择B结果 - 右上) -->
+          <view class="slot slot-pos5 {{selected[4] ? 'filled' : 'empty'}}" data-slot-index="4">
+            <view wx:if="{{selected[4]}}" class="slot-card">
+              <image class="slot-card-image" src="{{selected[4].imagePath}}" mode="aspectFit"></image>
+              <view class="slot-card-name">{{selected[4].name}}</view>
+              <view class="slot-card-position">{{selected[4].position}}</view>
+            </view>
+            <view wx:else class="slot-placeholder">
+              <text class="slot-label">牌5</text>
+              <text class="slot-meaning">选择B的结果</text>
+            </view>
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <!-- 三牌阵：3张牌一行显示 -->
+        <block wx:for="{{selected}}" wx:key="index" wx:for-index="slotIndex" wx:if="{{slotIndex < 3}}">
+          <view class="slot {{item ? 'filled' : 'empty'}}" data-slot-index="{{slotIndex}}">
+            <view wx:if="{{item}}" class="slot-card">
+              <image class="slot-card-image" src="{{item.imagePath}}" mode="aspectFit"></image>
+              <view class="slot-card-name">{{item.name}}</view>
+              <view class="slot-card-position">{{item.position}}</view>
+            </view>
+            <view wx:else class="slot-placeholder">
+              <text class="slot-label">牌{{slotIndex + 1}}</text>
+            </view>
+          </view>
+        </block>
+      </block>
+    </view>
+  </view>
+
+  <!-- 底部按钮 - 紧跟在排阵下方 -->
+  <view class="action">
+    <button class="primary-btn" disabled="{{spread === '恋人十字架牌阵' ? selectedCount < 5 : selectedCount < 3}}" bindtap="onPay">开启深度解牌（88塔罗币）</button>
+  </view>
+</view>
+
+<!-- 授权登录弹窗 -->
+<view class="login-modal {{showLoginModal ? 'show' : ''}}" catchtap="closeLoginModal">
+  <view class="login-modal-content card-surface" catchtap="stopPropagation">
+    <view class="login-modal-title">微信一键授权</view>
+    <view class="login-modal-desc">授权后即可享受完整功能</view>
+    
+    <!-- 头像选择 -->
+    <view class="modal-avatar-section">
+      <button class="modal-avatar-btn" open-type="chooseAvatar" bindchooseavatar="onChooseAvatar">
+        <image wx:if="{{tempAvatarUrl}}" class="modal-avatar-img" src="{{tempAvatarUrl}}" mode="aspectFill"></image>
+        <view wx:else class="modal-avatar-placeholder">
+          <text class="modal-avatar-icon">📷</text>
+          <text class="modal-avatar-text">选择头像</text>
+        </view>
+      </button>
+    </view>
+    
+    <!-- 昵称输入 -->
+    <view class="modal-nickname-section">
+      <input 
+        class="modal-nickname-input" 
+        type="nickname" 
+        placeholder="请输入昵称" 
+        value="{{tempNickname}}"
+        bindinput="onNicknameInput"
+        maxlength="20"
+      />
+    </view>
+    
+    <!-- 确认按钮 -->
+    <button class="modal-confirm-btn" bindtap="onConfirmAuth" disabled="{{!canConfirm}}">
+      确认授权
+    </button>
+    
+    <!-- 取消按钮 -->
+    <view class="modal-cancel-btn" bindtap="closeLoginModal">取消</view>
+  </view>
+</view>
+
+<!-- 底部固定卡牌堆 - 横向滑动 -->
+<view class="deck-section">
+  <scroll-view 
+    class="deck-scroll" 
+    scroll-x="true" 
+    enhanced="true" 
+    show-scrollbar="false"
+    enable-flex="true"
+  >
+    <view class="deck-container">
+      <view 
+        class="card-back {{item.picked ? 'disabled' : ''}}" 
+        wx:for="{{deck}}" 
+        wx:key="id" 
+        wx:for-index="cardIndex"
+        data-id="{{item.id}}" 
+        data-index="{{cardIndex}}"
+        bindtap="onPickCard"
+        style="transform: rotate({{item.rotate}}deg); z-index: {{cardIndex}};"
+      >
+        <!-- 背景图片层 - 使用 image 标签 -->
+        <image 
+          class="card-back-img" 
+          src="cloud://cloudbase-2gwguknd86781eb0.636c-cloudbase-2gwguknd86781eb0-1395010959/tarotBackground/background3.jpg" 
+          mode="aspectFill"
+        ></image>
+        <!-- 序号层 - 在背景图之上 -->
+        <view class="card-number">{{item.id}}</view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

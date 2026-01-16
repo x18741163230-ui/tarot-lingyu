@@ -1,0 +1,80 @@
+<view class="starfield"></view>
+<navigation-bar title="星月引力" back="{{true}}" color="#E2D1B0" background="transparent"></navigation-bar>
+
+<view class="page-container mine-page">
+  <!-- 用户信息卡片 -->
+  <view class="profile-card card-surface" bindtap="onClickUserInfo">
+    <view class="profile-avatar">
+      <image wx:if="{{isLogin && userInfo.avatarUrl}}" src="{{userInfo.avatarUrl}}" class="avatar-img" mode="aspectFill"></image>
+      <view wx:else class="avatar-placeholder">
+        <text class="avatar-icon">👤</text>
+      </view>
+    </view>
+    <view class="profile-info">
+      <view class="profile-name">
+        <text class="nickname">{{isLogin ? userInfo.nickname : '点击登录'}}</text>
+      </view>
+      <view class="profile-desc muted">{{isLogin ? '塔罗指引，探索内心' : '登录后开启塔罗之旅'}}</view>
+    </view>
+  </view>
+
+  <!-- 塔罗币模块 -->
+  <view class="coin-card card-surface">
+    <view class="menu-content">
+      <view class="menu-icon">🪙</view>
+      <view class="menu-text">
+        <view class="menu-title">塔罗币</view>
+        <view class="menu-desc muted">当前余额：{{coinBalance}}</view>
+      </view>
+    </view>
+    <button class="recharge-btn" bindtap="onRecharge">立即充值</button>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-list">
+    <view class="menu-item card-surface" bindtap="onQuestionHistory">
+      <view class="menu-content">
+        <view class="menu-icon">📜</view>
+        <view class="menu-text">
+          <view class="menu-title">提问历程</view>
+          <view class="menu-desc muted">查看历史解析</view>
+        </view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <view class="menu-item card-surface" bindtap="onInviteFriend">
+      <view class="menu-content">
+        <view class="menu-icon">🎁</view>
+        <view class="menu-text">
+          <view class="menu-title">邀请好友</view>
+          <view class="menu-desc muted">生成带参小程序码</view>
+        </view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <view class="menu-item card-surface" bindtap="onInviteRecord">
+      <view class="menu-content">
+        <view class="menu-icon">📊</view>
+        <view class="menu-text">
+          <view class="menu-title">邀请记录</view>
+          <view class="menu-desc muted">查看邀请统计</view>
+        </view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+
+    <button open-type="contact" class="menu-item card-surface menu-button">
+      <view class="menu-content">
+        <view class="menu-icon">💬</view>
+        <view class="menu-text">
+          <view class="menu-title">联系客服</view>
+          <view class="menu-desc muted">获取帮助与支持</view>
+        </view>
+      </view>
+      <view class="menu-arrow">›</view>
+    </button>
+  </view>
+</view>
+<custom-tab-bar />

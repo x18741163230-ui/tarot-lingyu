@@ -1,0 +1,67 @@
+<view class="starfield"></view>
+<navigation-bar title="充值中心" back="{{true}}" color="#E2D1B0" background="transparent"></navigation-bar>
+
+<scroll-view class="page-container" scroll-y="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+  <view class="recharge-page">
+  <!-- 当前余额 -->
+  <view class="balance-card card-surface">
+    <view class="balance-label">当前余额</view>
+    <view class="balance-amount">
+      <text class="balance-number">{{coinBalance}}</text>
+      <text class="balance-unit">塔罗币</text>
+    </view>
+  </view>
+
+  <!-- 顶部标题 -->
+  <view class="section-title">选择充值金额</view>
+
+  <!-- 充值选项列表 -->
+  <view class="recharge-options">
+    <view 
+      class="recharge-item card-surface {{activeId === item.id ? 'active' : ''}}"
+      wx:for="{{rechargeList}}"
+      wx:key="id"
+      bindtap="onSelectRecharge"
+      data-id="{{item.id}}"
+    >
+      <!-- 推荐标签 -->
+      <view wx:if="{{item.recommended}}" class="recommend-tag">{{item.tag}}</view>
+      
+      <!-- 测试标签 -->
+      <view wx:if="{{item.tag === '测试'}}" class="test-tag">{{item.tag}}</view>
+      
+      <!-- 塔罗币数量 -->
+      <view class="coin-amount">
+        <text class="coin-number">{{item.coins}}</text>
+        <text class="coin-unit">塔罗币</text>
+      </view>
+      
+      <!-- 赠送提示 -->
+      <view wx:if="{{item.bonus > 0}}" class="bonus-info">
+        🎁 赠送 {{item.bonus}} 币
+      </view>
+      
+      <!-- 充值金额 -->
+      <view class="price-amount">
+        <text class="price-symbol">¥</text>
+        <text class="price-number">{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 立即充值按钮 -->
+  <view class="action-section">
+    <button class="pay-btn" bindtap="handlePay" disabled="{{activeId === null}}">
+      <text class="pay-text">立即充值</text>
+    </button>
+  </view>
+
+  <!-- 温馨提示 -->
+  <view class="tips-section card-surface">
+    <view class="tips-title">温馨提示</view>
+    <view class="tips-item">• 塔罗币为虚拟商品，一经充值不可退换</view>
+    <view class="tips-item">• 充值成功后立即到账，可用于解锁深度占卜</view>
+    <view class="tips-item">• 如有疑问，请联系客服咨询</view>
+  </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,65 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/selection/selection",
+    "pages/mine/mine",
+    "pages/draw/draw",
+    "pages/result/result",
+    "pages/history/history",
+    "pages/recharge/recharge",
+    "pages/login/login",
+    "pages/invite/invite",
+    "pages/invite-record/invite-record"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "塔塔趣味指引",
+    "navigationBarBackgroundColor": "#1A0B2E",
+    "backgroundColor": "#1A0B2E",
+    "backgroundTextStyle": "light",
+    "navigationStyle": "custom"
+  },
+  "style": "v2",
+  "renderer": "skyline",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "defaultContentBox": true,
+      "tagNameStyleIsolation": "isolated",
+      "disableABTest": true,
+      "sdkVersionBegin": "3.0.0",
+      "sdkVersionEnd": "15.255.255"
+    }
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#E2D1B0",
+    "selectedColor": "#E2D1B0",
+    "backgroundColor": "#0D0D15",
+    "borderStyle": "white",
+    "position": "bottom",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "每日指引",
+        "iconPath": "assets/tabbar/guide.png",
+        "selectedIconPath": "assets/tabbar/guide-active.png"
+      },
+      {
+        "pagePath": "pages/selection/selection",
+        "text": "深度占卜",
+        "iconPath": "assets/tabbar/deep.png",
+        "selectedIconPath": "assets/tabbar/deep-active.png"
+      },
+      {
+        "pagePath": "pages/mine/mine",
+        "text": "我的",
+        "iconPath": "assets/tabbar/mine.png",
+        "selectedIconPath": "assets/tabbar/mine-active.png"
+      }
+    ]
+  },
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

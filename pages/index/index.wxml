@@ -1,0 +1,83 @@
+<view class="starfield"></view>
+<navigation-bar title="星月引力" back="{{false}}" color="#E2D1B0" background="transparent"></navigation-bar>
+
+<scroll-view class="page-container index-page" scroll-y="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+  <view class="card-panel card-surface">
+    <view class="panel-header">
+      <view class="panel-title">今日运势</view>
+      <view class="badge">每日一次</view>
+    </view>
+
+    <view class="card-stage">
+      <view class="card-glow"></view>
+      <view class="card-stack" bindtap="onFlip">
+        <view class="tarot-card {{flipped ? 'flipped' : ''}}">
+          <view class="face card-back {{flipped ? 'is-flipped' : ''}}">
+            <image class="card-back-image" src="{{cardBackImage}}" mode="aspectFill" wx:if="{{!flipped}}"></image>
+          </view>
+          <view class="face card-front">
+            <image class="card-image" src="{{currentCard.imagePath}}" mode="aspectFit" wx:if="{{currentCard.imagePath}}" show-menu-by-longpress="{{false}}"></image>
+            <view class="card-name" wx:if="{{currentCard.name}}">{{currentCard.name}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="hint accent" wx:if="{{!flipped}}">摒弃杂念，点击翻开今日卡牌</view>
+    </view>
+
+    <view class="result-box" wx:if="{{flipped}}">
+      <view class="result-title">今日运势解析</view>
+      <view class="result-text">{{analysis}}</view>
+    </view>
+  </view>
+
+  <!-- <view class="quick-actions">
+    <view class="quick-item card-surface">
+      <view class="quick-title">点击签到</view>
+      <view class="quick-sub muted">+5 塔罗币</view>
+    </view>
+    <view class="quick-item card-surface">
+      <view class="quick-title">立即点击</view>
+      <view class="quick-sub muted">进入塔罗世界</view>
+    </view>
+  </view> -->
+
+  <view class="invite card-surface">
+    <view>
+      <view class="invite-title">邀请好友来注册</view>
+      <view class="invite-sub muted">邀请越多，奖励越多！</view>
+    </view>
+    <view class="invite-btn" bindtap="onInvite">立即邀请</view>
+  </view>
+
+  <!-- 真人塔罗师服务卡片 -->
+  <view class="tarot-master-card card-surface" bindtap="showCrystalBall">
+    <view class="master-icon">🔮</view>
+    <view class="master-content">
+      <view class="master-title">真人塔罗师咨询</view>
+      <view class="master-desc">专业解读 · 深度分析 · 一对一服务</view>
+    </view>
+  </view>
+</scroll-view>
+
+<!-- 真人塔罗师弹窗 -->
+<view class="crystal-ball-modal {{showCrystalBall ? 'show' : ''}}" bindtap="hideCrystalBall">
+  <view class="crystal-ball-container" catchtap="stopPropagation">
+    <view class="qrcode-card">
+      <view class="qrcode-header">
+        <view class="qrcode-icon">🔮</view>
+        <view class="qrcode-title">真人塔罗师咨询</view>
+      </view>
+      <view class="qrcode-wrapper" catchtap="stopPropagation">
+        <image class="qrcode-image" src="{{wechatQRCode}}" mode="widthFix" show-menu-by-longpress="{{true}}"></image>
+      </view>
+      <view class="qrcode-tip">长按二维码可添加微信、转发、保存</view>
+      <view class="qrcode-features">
+        <view class="feature-item">✨ 专业解读</view>
+        <view class="feature-item">✨ 深度分析</view>
+        <view class="feature-item">✨ 一对一服务</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<custom-tab-bar />

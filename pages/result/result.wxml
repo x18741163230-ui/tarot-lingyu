@@ -1,0 +1,58 @@
+<view class="starfield"></view>
+<navigation-bar title="AI 深度解析" back="{{true}}" color="#E2D1B0" background="transparent"></navigation-bar>
+
+<scroll-view class="page-container result-page" scroll-y="true" enable-back-to-top="true">
+  <view class="section card-surface">
+    <view class="label">问题</view>
+    <view class="value">{{question}}</view>
+    <!-- <view class="label" style="margin-top: 24rpx;">排阵</view>
+    <view class="value">{{spread}}</view> -->
+  </view>
+
+  <view class="section card-surface cards-section {{spread === '二选一牌阵' ? 'v-shape-section' : ''}}">
+    <view class="label">牌面</view>
+    <view class="cards {{spread === '恋人十字架牌阵' ? 'cross-cards' : spread === '二选一牌阵' ? 'v-shape-cards' : 'grid-cards'}}">
+      <block wx:if="{{spread === '恋人十字架牌阵'}}">
+        <!-- 十字架布局显示 -->
+        <view class="card-item" wx:for="{{cards}}" wx:key="id" wx:for-index="index" style="{{index === 0 ? 'grid-area: pos1;' : index === 1 ? 'grid-area: pos2;' : index === 2 ? 'grid-area: pos3;' : index === 3 ? 'grid-area: pos4;' : 'grid-area: pos5;'}}">
+          <image wx:if="{{item.imagePath}}" class="card-image" src="{{item.imagePath}}" mode="aspectFit"></image>
+          <view class="card-name">{{item.name}}</view>
+          <view class="muted">{{item.position || '正位'}}</view>
+          <view wx:if="{{item.meaning}}" class="card-meaning">{{item.meaning}}</view>
+        </view>
+      </block>
+      <block wx:elif="{{spread === '二选一牌阵'}}">
+        <!-- V字形布局显示：5张牌呈V字排列 -->
+        <view class="card-item v-card-{{index + 1}}" wx:for="{{cards}}" wx:key="id" wx:for-index="index">
+          <image wx:if="{{item.imagePath}}" class="card-image" src="{{item.imagePath}}" mode="aspectFit"></image>
+          <view class="card-name">{{item.name}}</view>
+          <view class="muted">{{item.position || '正位'}}</view>
+          <view wx:if="{{item.meaning}}" class="card-meaning">{{item.meaning}}</view>
+        </view>
+      </block>
+      <block wx:else>
+        <!-- 原来的网格布局 -->
+        <block wx:for="{{cards}}" wx:key="id">
+          <view class="card-item">
+            <image wx:if="{{item.imagePath}}" class="card-image" src="{{item.imagePath}}" mode="aspectFit"></image>
+            <view class="card-name">{{item.name}}</view>
+            <view class="muted">{{item.position || '正位'}}</view>
+          </view>
+        </block>
+      </block>
+    </view>
+  </view>
+
+  <view class="section card-surface">
+    <view class="label">深度解析</view>
+    <view wx:if="{{loading}}" class="loading">正在链接星辰能量...</view>
+    <view wx:else class="value">{{analysis}}</view>
+  </view>
+
+  <view class="section card-surface">
+    <view class="label">行动建议</view>
+    <view wx:if="{{loading}}" class="loading">生成中...</view>
+    <view wx:else class="value">{{advice}}</view>
+  </view>
+</scroll-view>
+

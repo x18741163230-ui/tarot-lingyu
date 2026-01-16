@@ -1,0 +1,54 @@
+<view class="starfield"></view>
+<navigation-bar title="邀请记录" back="{{true}}" color="#E2D1B0" background="transparent"></navigation-bar>
+
+<view class="page-container invite-record-page">
+  <view class="stats-section card-surface">
+    <view class="stats-title">邀请统计</view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <view class="stat-value">{{totalInvites}}</view>
+        <view class="stat-label muted">总邀请次数</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{successInvites}}</view>
+        <view class="stat-label muted">成功邀请</view>
+      </view>
+      <view class="stat-item">
+        <view class="stat-value">{{shareCount}}</view>
+        <view class="stat-label muted">分享次数</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{recordList.length === 0}}" class="empty-state card-surface">
+    <view class="empty-icon">📊</view>
+    <view class="empty-text">暂无邀请记录</view>
+    <view class="empty-desc muted">快去邀请好友吧</view>
+  </view>
+
+  <view wx:else class="record-list">
+    <view class="list-title">邀请记录</view>
+    <block wx:for="{{recordList}}" wx:key="id">
+      <view class="record-item card-surface">
+        <view class="record-header">
+          <view class="record-type">
+            <view class="type-icon">{{item.type === 'generate' ? '📱' : '🔗'}}</view>
+            <view class="type-text">{{item.type === 'generate' ? '生成小程序码' : '分享给好友'}}</view>
+          </view>
+          <view class="record-date muted">{{item.date}}</view>
+        </view>
+        <view class="record-status">
+          <view class="status-badge {{item.status === 'success' ? 'success' : 'pending'}}">
+            {{item.status === 'success' ? '已成功' : '进行中'}}
+          </view>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>
+
+
+
+
+
+

@@ -1,0 +1,30 @@
+<view class="starfield"></view>
+<navigation-bar title="提问历程" back="{{true}}" color="#E2D1B0" background="transparent"></navigation-bar>
+
+<scroll-view class="page-container history-page" scroll-y="true" enable-back-to-top="true">
+  <view wx:if="{{historyList.length === 0}}" class="empty-state card-surface">
+    <view class="empty-icon">📜</view>
+    <view class="empty-text">暂无提问记录</view>
+    <view class="empty-desc muted">开始你的第一次占卜吧</view>
+  </view>
+
+  <view wx:else class="history-list">
+    <block wx:for="{{historyList}}" wx:key="id">
+      <view class="history-item card-surface" bindtap="onViewDetail" data-index="{{index}}">
+        <view class="history-header">
+          <view class="history-date muted">{{item.date}}</view>
+          <view class="history-spread">{{item.spread}}</view>
+        </view>
+        <view class="history-question">{{item.question}}</view>
+        <view class="history-cards {{item.spread === '恋人十字架牌阵' ? 'cross-cards' : (item.spread === '二选一牌阵' ? 'v-cards' : 'grid-cards')}}">
+          <view class="history-card-mini" wx:for="{{item.cards}}" wx:for-item="card" wx:key="id">
+            <image wx:if="{{card.imagePath}}" class="card-mini-image" src="{{card.imagePath}}" mode="aspectFit"></image>
+            <view class="card-mini-name">{{card.name}}</view>
+            <view class="card-mini-position muted">{{card.position}}</view>
+          </view>
+        </view>
+        <view class="history-preview muted">{{item.analysis}}</view>
+      </view>
+    </block>
+  </view>
+</scroll-view>
